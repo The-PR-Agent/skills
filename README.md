@@ -8,12 +8,18 @@ This repository holds skills for AI coding agents that work with [PR-Agent](http
 | --- | --- |
 | [`pr-agent-maintainer`](pr-agent-maintainer/SKILL.md) | An agent helps a maintainer or reviewer work through issues and pull requests on The-PR-Agent/pr-agent. The agent tests each fix by running it, drafts short replies, and posts or merges only after the maintainer approves. |
 | [`pr-agent-local-review`](pr-agent-local-review/SKILL.md) | An agent runs PR-Agent's own `/review` on a GitHub pull request from a local checkout, answering PR-Agent's prompt itself instead of an API model, to preview the exact comment, test a PR-Agent change, or publish a signed review after approval. |
+| [`pr-agent-cli`](pr-agent-cli/SKILL.md) | An agent should run PR-Agent from the terminal against a hosted PR/MR or a local branch (Docker, pip, or uv), including private `--output` reviews. |
+| [`pr-agent-config`](pr-agent-config/SKILL.md) | An agent should set or debug `.pr_agent.toml`, global/external config, host-only keys, or the model. |
+| [`pr-agent-github-action`](pr-agent-github-action/SKILL.md) | An agent should add PR-Agent as a GitHub Action, including `synchronize` triggers and fork-PR trade-offs. |
 | [`release-map`](release-map/SKILL.md) | A maintainer wants one shareable page after a release: every merged pull request across the last few releases and the default branch, upgrade notes first, headline changes in plain English, and a per-day chart. |
 
 ## Plugins
 
 | Plugin | What it does |
 | --- | --- |
+| [`pr-agent-cli`](pr-agent-cli/SKILL.md) | CLI usage skill for hosted PRs/MRs and local branches. |
+| [`pr-agent-config`](pr-agent-config/SKILL.md) | Configuration skill: `.pr_agent.toml`, precedence, and host-only settings. |
+| [`pr-agent-github-action`](pr-agent-github-action/SKILL.md) | GitHub Action setup skill, including push/`synchronize` gotchas. |
 | [`review-pair`](review-pair/README.md) | An optional Claude Code pane for `pr-agent-maintainer`: the items under review beside live GitHub state, one status line each. |
 
 ## Install a skill
@@ -30,6 +36,9 @@ In Claude Code you can install them as plugins instead:
 ```
 /plugin install pr-agent-maintainer --marketplace The-PR-Agent/skills
 /plugin install pr-agent-local-review --marketplace The-PR-Agent/skills
+/plugin install pr-agent-cli --marketplace The-PR-Agent/skills
+/plugin install pr-agent-config --marketplace The-PR-Agent/skills
+/plugin install pr-agent-github-action --marketplace The-PR-Agent/skills
 ```
 
 ## Add a skill

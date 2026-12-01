@@ -3,7 +3,7 @@
   "owner": {
     "name": "The-PR-Agent community"
   },
-  "description": "Claude Code plugins for the PR-Agent skills: the maintainer and local-review skills, and the optional review-pair pane.",
+  "description": "Claude Code plugins for the PR-Agent skills: maintainer and local-review skills, CLI/config/GitHub Action usage skills, and the optional review-pair pane.",
   "plugins": [
     {
       "name": "pr-agent-maintainer",
@@ -22,6 +22,33 @@
         "./pr-agent-local-review"
       ],
       "description": "Run PR-Agent's own /review on a GitHub pull request from a local checkout, with the coding agent answering the prompt."
+    },
+    {
+      "name": "pr-agent-cli",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./pr-agent-cli"
+      ],
+      "description": "Run PR-Agent from the CLI against a hosted PR/MR or local branch via Docker, pip or uv."
+    },
+    {
+      "name": "pr-agent-config",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./pr-agent-config"
+      ],
+      "description": "Configure PR-Agent with .pr_agent.toml, global settings, or an external URL, including precedence and host-only keys."
+    },
+    {
+      "name": "pr-agent-github-action",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./pr-agent-github-action"
+      ],
+      "description": "Add PR-Agent as a GitHub Action, including synchronize triggers and fork PR trade-offs."
     },
     {
       "name": "review-pair",
